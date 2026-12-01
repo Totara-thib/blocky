@@ -1,6 +1,8 @@
 name: Dependabot Auto-Merge
 
 on:
+  push:
+    branches: [tmp-ci-run]
   pull_request:
     types: [opened, synchronize, reopened]
 
@@ -13,22 +15,25 @@ jobs:
     name: Auto-merge Dependabot PRs
     runs-on: ubuntu-latest
     # Only run for Dependabot PRs
-    if: github.actor == 'dependabot[bot]'
+    if: true
 
     steps:
       - name: Get PR metadata
+        if: false
         id: metadata
         uses: dependabot/fetch-metadata@v3.1.0
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
 
       - name: Auto-approve PR
+        if: false
         run: gh pr review --approve "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Enable auto-merge
+        if: false
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}

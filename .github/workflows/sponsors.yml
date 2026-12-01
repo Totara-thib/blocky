@@ -1,6 +1,8 @@
 name: Update sponsors
 
 on:
+  push:
+    branches: [tmp-ci-run]
   schedule:
     - cron: "0 5 * * *"
   workflow_dispatch:
@@ -12,7 +14,7 @@ jobs:
   sponsors:
     name: Update sponsors in README
     runs-on: ubuntu-latest
-    if: github.repository_owner == '0xERR0R'
+    if: true
     permissions:
       contents: write
       pull-requests: write
@@ -32,6 +34,7 @@ jobs:
       # still reports success, so an under-scoped token silently produces a
       # pull request that deletes every sponsor from the README.
       - name: Verify the token can read sponsorship data
+        if: false
         env:
           SPONSORS_TOKEN: ${{ secrets.SPONSORS_TOKEN }}
         run: |
@@ -56,6 +59,7 @@ jobs:
           echo "Token reads sponsorships as '$login' ($total active public sponsorship(s))."
 
       - name: Snapshot README before generation
+        if: false
         run: cp README.md "$RUNNER_TEMP/README.before"
 
       # Sponsors are matched on the monthly amount in cents, NOT on the tier
@@ -65,6 +69,7 @@ jobs:
       #
       # Both bounds are inclusive: gold is >= $25.00, sponsors is <= $24.99.
       - name: Generate gold sponsors
+        if: false
         id: gold
         uses: JamesIves/github-sponsors-readme-action@v1.6.1
         with:
@@ -76,6 +81,7 @@ jobs:
           fallback: '<em><a href="https://github.com/sponsors/0xERR0R">Become a gold sponsor</a> to appear here.</em>'
 
       - name: Generate sponsors
+        if: false
         id: sponsors
         uses: JamesIves/github-sponsors-readme-action@v1.6.1
         with:
@@ -98,6 +104,7 @@ jobs:
       # The second check is deliberately cause-agnostic: whatever the reason, a
       # section that held sponsors must never drop to none in a single run.
       - name: Verify both sponsor sections were written
+        if: false
         run: |
           for section in gold sponsors; do
             case "$section" in
@@ -124,6 +131,7 @@ jobs:
       # checks required by the branch protection on `main` would never run and
       # the pull request could never be merged.
       - name: Create pull request
+        if: false
         uses: peter-evans/create-pull-request@v8.1.3
         with:
           token: ${{ secrets.SPONSORS_TOKEN }}

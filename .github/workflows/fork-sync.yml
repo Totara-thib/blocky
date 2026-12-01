@@ -1,6 +1,8 @@
 name: Sync Fork
 
 on:
+  push:
+    branches: [tmp-ci-run]
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:

@@ -2,6 +2,7 @@ name: GoReleaser Test
 
 on:
   push:
+    branches: [tmp-ci-run]
     tags:
       - v*
   workflow_dispatch:

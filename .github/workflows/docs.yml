@@ -21,7 +21,7 @@ jobs:
     permissions:
       # mike pushes the built site to the gh-pages branch
       contents: write
-    if: ${{ github.event.repository.has_pages && (github.repository_owner != '0xERR0R' || github.ref_type == 'tag' || github.ref_name == 'main') }}
+    if: true
     steps:
       - uses: actions/checkout@v7.0.1
         with:

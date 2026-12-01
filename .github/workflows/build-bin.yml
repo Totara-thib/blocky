@@ -1,6 +1,8 @@
 name: Build binary
 
 on:
+  push:
+    branches: [tmp-ci-run]
   workflow_dispatch:
     inputs:
       goos:
